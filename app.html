@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tydra · App</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Tydra, inicio">
+      <span class="logo-mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M12 6v14"/><circle cx="18" cy="17" r="2.5" stroke="#4FD1A5"/></svg></span>
+      <span class="logo-word">tydra</span>
+    </a>
+    <nav class="nav" aria-label="Principal"><a href="./#apps" data-t="nav.back">← Todas las apps</a></nav>
+  </header>
+  <main id="main"></main>
+</div>
+<div class="wrap"><footer class="foot"><span>© 2026 Tydra · Leonardo Dente · Buenos Aires</span><a href="./#contacto" data-t="foot.contact">Contacto</a></footer></div>
+<script src="i18n.js"></script>
+<script src="apps.js"></script>
+<script>
+'use strict';
+const id = new URLSearchParams(location.search).get('id');
+const a = APPS.find((x) => x.id === id);
+const main = document.getElementById('main');
+function render() {
+if (!a) {
+  main.innerHTML = `<div class="empty" style="margin:40px 0 80px">${t('app.notfound')} <a href="./#apps">${t('app.seeall')}</a></div>`;
+} else {
+  document.title = a.name + ' · Tydra';
+  const st = STATUS[a.status];
+  const btn = (l) => l.href
+    ? `<a class="btn btn-${l.kind}" href="${l.href}">${esc(L(l.label))}</a>`
+    : `<span class="btn btn-${l.kind}" aria-disabled="true">${esc(L(l.label))}</span>`;
+  main.innerHTML = `
+    <section class="app-hero">
+      <div>
+        <div class="app-id">
+          <span class="app-icon" style="background:${a.color}">${iconSvg(a.icon, 40, a.color === '#15202B' ? '#FFB547' : '#fff')}</span>
+          <div><small>${esc(L(CATEGORIES[a.category]))} · ${L(st.label)}</small><h1>${esc(a.name)}</h1></div>
+        </div>
+        <p class="app-intro">${esc(L(a.intro))}</p>
+        <div class="btns">${a.links.map(btn).join('')}</div>
+        <div class="chips">${a.chips.map((c) => `<span>${esc(L(c))}</span>`).join('')}</div>
+      </div>
+      ${a.shots.length ? `<div class="phones">${a.shots.slice(0, 3).map((s) => `<div class="phone"><img src="${s.src}" alt="${esc(L(s.alt))}" loading="lazy"></div>`).join('')}</div>`
+        : `<div class="mosaic" style="transform:none;grid-template-columns:1fr;max-width:300px;margin:0 auto"><span style="background:${a.color}">${iconSvg(a.icon, 120, a.color === '#15202B' ? '#FFB547' : '#fff')}</span></div>`}
+    </section>
+    <section style="padding:24px 0 56px">
+      <h2 style="font-size:40px;font-weight:800;margin-bottom:24px">${t('app.what')}</h2>
+      <div class="feat">${a.features.map(([x, d]) => `<div><h3>${esc(L(x))}</h3><p>${esc(L(d))}</p></div>`).join('')}</div>
+    </section>
+    <section style="padding:0 0 72px">
+      <div class="dark">
+        <div><span style="color:#FFB547">${t('app.how')}</span><p>${esc(L(a.how))}</p></div>
+        <div><span style="color:#4FD1A5">${t('app.privacy')}</span><p>${esc(L(a.privacy))}${a.privacyPage ? ` <a href="${a.privacyPage}">${t('app.policy')}</a>` : ''}</p></div>
+      </div>
+    </section>`;
+}
+}
+window.onLang = render;
+</script>
+</body>
+</html>

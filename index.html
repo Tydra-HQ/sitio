@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tydra · Apps simples para problemas de verdad</title>
+<meta name="description" content="Tydra hace apps chicas, útiles y bien terminadas, para el teléfono y la web. Hechas en Buenos Aires.">
+<meta property="og:title" content="Tydra · Apps simples para problemas de verdad">
+<meta property="og:description" content="Apps chicas, útiles y bien terminadas, para el teléfono y la web.">
+<meta property="og:image" content="img/consumo-inicio.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#apps" data-t="skip">Saltar a las apps</a>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="./" aria-label="Tydra, inicio">
+      <span class="logo-mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M12 6v14"/><circle cx="18" cy="17" r="2.5" stroke="#4FD1A5"/></svg></span>
+      <span class="logo-word">tydra</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#apps" data-t="nav.apps">Apps</a>
+      <a href="#como" data-t="nav.how">Cómo trabajo</a>
+      <a href="#sobre" data-t="nav.about">Sobre mí</a>
+      <a class="pill" href="#contacto" data-t="nav.contact">Contacto</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="badge" data-t="hero.badge">Apps web y Android · desde Buenos Aires</span>
+      <h1><span data-t="hero.t1">Apps simples para problemas </span><span class="hl" data-t="hero.hl">de verdad</span>.</h1>
+      <p class="lead" data-t="hero.lead">Apps chicas, útiles y bien terminadas, para el teléfono y la web. De la idea a la tienda, hechas en Buenos Aires.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#apps" data-t="hero.see">Ver las apps</a>
+        <a class="btn btn-light" href="#contacto" data-t="hero.idea">Tengo una idea</a>
+      </div>
+    </div>
+    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  </section>
+</div>
+
+<section class="band" aria-label="Qué garantizan las apps" data-t-aria="band.aria">
+  <div class="wrap">
+    <div><b style="color:#FFB547" data-t="band.1t">Funcionan de verdad</b><span data-t="band.1d">Todas las apps de acá están publicadas o en prueba con usuarios reales.</span></div>
+    <div><b style="color:#4FD1A5" data-t="band.2t">Web y Android</b><span data-t="band.2d">Se instalan desde el navegador o desde Google Play.</span></div>
+    <div><b style="color:#C4A5F5" data-t="band.3t">Código abierto</b><span data-t="band.3d">El código está en GitHub, a la vista de cualquiera.</span></div>
+    <div><b data-t="band.4t">En varios idiomas</b><span data-t="band.4d">Hasta seis idiomas, según dónde se use la app.</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section" id="apps">
+    <div class="head">
+      <div><span class="eyebrow" data-t="apps.eyebrow">Portfolio</span><h2 data-t="apps.title">Las apps</h2></div>
+      <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7680" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span class="skip" data-t="apps.search">Buscar una app</span><input id="q" type="search" placeholder="Buscar una app" data-t-ph="apps.search" autocomplete="off"></label>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría" data-t-aria="apps.filter"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+
+  <section class="section" id="como">
+    <span class="eyebrow" data-t="how.eyebrow">Proceso</span><h2 style="margin-bottom:28px" data-t="how.title">Cómo trabajo</h2>
+    <ol class="steps">
+      <li><span class="n" style="color:#E8A33D">01</span><h3 data-t="how.1t">Entender el problema</h3><p data-t="how.1d">Antes de programar, escucho a quien lo va a usar y dibujo las pantallas. Se aprueba el diseño y recién ahí se construye.</p></li>
+      <li><span class="n" style="color:#2FA37C">02</span><h3 data-t="how.2t">Probar rápido y con gente real</h3><p data-t="how.2d">Versiones chicas, publicadas temprano, que se prueban en el teléfono y se ajustan con lo que pasa en la calle.</p></li>
+      <li><span class="n" style="color:#8E5BD6">03</span><h3 data-t="how.3t">Terminar bien</h3><p data-t="how.3d">Datos ordenados, actualizaciones automáticas, idiomas y una política de privacidad clara. Lo aburrido también se hace.</p></li>
+    </ol>
+  </section>
+
+  <section class="section" id="sobre">
+    <div class="about">
+      <img src="img/leonardo.jpg" alt="Leonardo Dente" width="640" height="800" loading="lazy">
+      <div>
+        <span class="eyebrow" data-t="about.eyebrow">Sobre mí · Leonardo Dente</span>
+        <h2 data-t="about.title">De diseñar procesos para empresas a diseñar apps.</h2>
+        <p data-t="about.p1">Trabajé 35 años en sistemas y llegué a puestos de gerencia: SAP, reportes en Power BI y automatización de procesos. Lo que mejor sé hacer es entender qué necesita la gente y traducirlo a algo que funcione.</p>
+        <p data-t="about.p2">Hoy uso eso para hacer apps: algunas para mí, otras para conocidos que tienen un negocio o un oficio. Programo con herramientas de inteligencia artificial y reviso cada detalle.</p>
+        <div class="skills"><span data-t="about.s1">Apps web (PWA)</span><span>Android</span><span>Power BI</span><span data-t="about.s4">Automatización</span><span>SAP</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div>
+      <h2 data-t="contact.title">¿Tenés una idea para una app?</h2>
+      <p data-t="contact.lead">Contame qué problema querés resolver. Respondo en uno o dos días.</p>
+      <p><a id="mail" href="#"></a></p>
+      <p><a class="gh" href="https://github.com/Tydra-HQ">github.com/Tydra-HQ</a></p>
+    </div>
+    <form class="form" id="form">
+      <div><label for="c-n" data-t="form.name">Nombre</label><input id="c-n" name="nombre" required autocomplete="name"></div>
+      <div><label for="c-e" data-t="form.email">Correo</label><input id="c-e" name="correo" type="email" required autocomplete="email"></div>
+      <div><label for="c-m" data-t="form.idea">Tu idea</label><textarea id="c-m" name="idea" rows="4" required></textarea></div>
+      <button type="submit" data-t="form.send">Enviar</button>
+      <small data-t="form.note">Se abre tu programa de correo con el mensaje listo para enviar.</small>
+    </form>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer class="foot">
+    <span>© <span id="year">2026</span> Tydra · Leonardo Dente · Buenos Aires</span>
+    <span><a href="privacidad-consumo.html" data-t="foot.privacy">Privacidad de Mi Consumo</a></span>
+  </footer>
+</div>
+
+<script src="i18n.js"></script>
+<script src="apps.js"></script>
+<script>
+'use strict';
+const CONTACT = 'contacto@tydra.com.ar';
+document.getElementById('year').textContent = new Date().getFullYear();
+const mail = document.getElementById('mail'); mail.textContent = CONTACT; mail.href = 'mailto:' + CONTACT;
+
+// Mosaico de la portada: el ícono de cada app (hasta 5) y un "+" (vienen más)
+const mo = document.getElementById('mosaic');
+const tiles = APPS.slice(0, 5).map((a) => `<span style="background:${a.color}">${iconSvg(a.icon, 64, a.color === '#15202B' ? '#FFB547' : '#fff')}</span>`);
+tiles.splice(1, 0, '<span style="background:#FFB547"></span>');
+tiles.splice(3, 0, '<span class="tile-plus">+</span>');
+mo.innerHTML = tiles.slice(0, 6).join('');
+
+// Portfolio con filtros y búsqueda
+let cat = 'todas';
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+function renderFilters() {
+  const counts = {}; APPS.forEach((a) => { counts[a.category] = (counts[a.category] || 0) + 1; });
+  const opts = [['todas', t('apps.all') + ' · ' + APPS.length]].concat(Object.keys(CATEGORIES).filter((k) => counts[k]).map((k) => [k, L(CATEGORIES[k])]));
+  document.getElementById('filters').innerHTML = opts.map(([k, l]) => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${esc(l)}</button>`).join('');
+  document.querySelectorAll('#filters button').forEach((b) => b.onclick = () => { cat = b.dataset.c; renderFilters(); renderGrid(); });
+}
+function cardArt(a) {
+  const st = STATUS[a.status];
+  const shot = a.shots && a.shots[0] ? `<img src="${a.shots[0].src}" alt="" loading="lazy">` : iconSvg(a.icon, 72, a.color === '#15202B' ? '#FFB547' : '#fff');
+  return `<div class="card-art" style="background:${a.color}">${shot}<span class="status ${st.cls}">${L(st.label)}</span></div>`;
+}
+function renderGrid() {
+  const q = norm(document.getElementById('q').value.trim());
+  const list = APPS.filter((a) => (cat === 'todas' || a.category === cat) && (!q || norm(a.name + ' ' + L(a.summary) + ' ' + L(CATEGORIES[a.category])).includes(q)));
+  document.getElementById('grid').innerHTML = list.length ? list.map((a) => `
+    <a class="card" href="app.html?id=${a.id}">
+      ${cardArt(a)}
+      <div class="card-body">
+        <div class="card-title"><h3>${esc(a.name)}</h3><span>${esc(L(CATEGORIES[a.category]))}</span></div>
+        <p>${esc(L(a.summary))}</p>
+        <div class="tags">${a.tags.map((x) => `<span>${esc(L(x))}</span>`).join('')}</div>
+      </div>
+    </a>`).join('') : `<div class="empty">${t('apps.none')}</div>`;
+}
+document.getElementById('q').addEventListener('input', renderGrid);
+window.onLang = () => { renderFilters(); renderGrid(); };
+renderFilters(); renderGrid(); // inicio
+
+// Formulario: arma el correo y abre el programa de correo
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const body = `${f.idea.value}\n\n— ${f.nombre.value} (${f.correo.value})`;
+  location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(t('form.subject') + ' — ' + f.nombre.value)}&body=${encodeURIComponent(body)}`;
+});
+</script>
+</body>
+</html>
