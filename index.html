@@ -99,8 +99,9 @@
       <div><label for="c-n" data-t="form.name">Nombre</label><input id="c-n" name="nombre" required autocomplete="name"></div>
       <div><label for="c-e" data-t="form.email">Correo</label><input id="c-e" name="correo" type="email" required autocomplete="email"></div>
       <div><label for="c-m" data-t="form.idea">Tu idea</label><textarea id="c-m" name="idea" rows="4" required></textarea></div>
-      <button type="submit" data-t="form.send">Enviar</button>
-      <small data-t="form.note">Se abre tu programa de correo con el mensaje listo para enviar.</small>
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="c-send" data-t="form.send">Enviar</button>
+      <small id="c-msg" role="status" aria-live="polite" data-t="form.note">Te respondo por correo en uno o dos días.</small>
     </form>
   </div>
 </section>
@@ -158,12 +159,28 @@ document.getElementById('q').addEventListener('input', renderGrid);
 window.onLang = () => { renderFilters(); renderGrid(); };
 renderFilters(); renderGrid(); // inicio
 
-// Formulario: arma el correo y abre el programa de correo
-document.getElementById('form').addEventListener('submit', (e) => {
+// Formulario: se envía por Web3Forms (la clave es pública: solo sirve para mandarle mensajes a Tydra)
+const W3F_KEY = '6af45c9f-8573-48d4-bfd3-e7f381585208';
+document.getElementById('form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  const f = e.target;
-  const body = `${f.idea.value}\n\n— ${f.nombre.value} (${f.correo.value})`;
-  location.href = `mailto:${CONTACT}?subject=${encodeURIComponent(t('form.subject') + ' — ' + f.nombre.value)}&body=${encodeURIComponent(body)}`;
+  const f = e.target, btn = document.getElementById('c-send'), msg = document.getElementById('c-msg');
+  if (f.botcheck.checked) return; // trampa para robots
+  btn.disabled = true; btn.textContent = t('form.sending');
+  msg.className = '';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: W3F_KEY, subject: t('form.subject') + ' — ' + f.nombre.value, from_name: 'Sitio Tydra',
+        name: f.nombre.value, email: f.correo.value, replyto: f.correo.value, idea: f.idea.value, idioma: document.documentElement.lang,
+      }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error(j.message || r.status);
+    f.reset(); msg.textContent = t('form.ok'); msg.className = 'ok';
+  } catch (err) {
+    msg.innerHTML = t('form.err') + ' <a href="mailto:' + CONTACT + '">' + CONTACT + '</a>'; msg.className = 'err';
+  } finally { btn.disabled = false; btn.textContent = t('form.send'); }
 });
 </script>
 </body>

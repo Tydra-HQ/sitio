@@ -154,3 +154,8 @@ h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;margin:0}
 .lang-switch button{min-width:44px;min-height:38px;border:none;background:transparent;border-radius:999px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
 .lang-switch button[aria-pressed="true"]{background:var(--ink);color:#fff}
 [hidden]{display:none!important}
+
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.form button:disabled{opacity:.6;cursor:wait}
+.form small.ok{color:#0B6E5A;font-weight:600;font-size:14px}
+.form small.err{color:#B3261E;font-size:14px}
