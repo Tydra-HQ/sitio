@@ -1,4 +1,4 @@
-/* Tydra — idiomas del sitio (español / inglés / portugués).
+/* cauce34 — idiomas del sitio (español / inglés / portugués).
    Elige solo: ?lang=… en la dirección → lo que eligió antes el visitante → idioma del navegador → zona horaria. */
 'use strict';
 (function () {

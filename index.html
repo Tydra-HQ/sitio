@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tydra · Apps simples para problemas de verdad</title>
-<meta name="description" content="Tydra hace apps chicas, útiles y bien terminadas, para el teléfono y la web. Hechas en Buenos Aires.">
-<meta property="og:title" content="Tydra · Apps simples para problemas de verdad">
+<title>cauce34 · Apps simples para problemas de verdad</title>
+<meta name="description" content="cauce34 hace apps chicas, útiles y bien terminadas, para el teléfono y la web. Hechas en Buenos Aires.">
+<meta property="og:title" content="cauce34 · Apps simples para problemas de verdad">
 <meta property="og:description" content="Apps chicas, útiles y bien terminadas, para el teléfono y la web.">
 <meta property="og:image" content="img/consumo-inicio.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,9 +18,8 @@
 <a class="skip" href="#apps" data-t="skip">Saltar a las apps</a>
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="./" aria-label="Tydra, inicio">
-      <span class="logo-mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M12 6v14"/><circle cx="18" cy="17" r="2.5" stroke="#4FD1A5"/></svg></span>
-      <span class="logo-word">tydra</span>
+    <a class="logo" href="./" aria-label="cauce34, inicio">
+      <img class="logo-img" src="img/cauce34-logo.svg" alt="cauce34" width="160" height="34">
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#apps" data-t="nav.apps">Apps</a>
@@ -108,7 +107,7 @@
 
 <div class="wrap">
   <footer class="foot">
-    <span>© <span id="year">2026</span> Tydra · Leonardo Dente · Buenos Aires</span>
+    <span>© <span id="year">2026</span> cauce34 · Leonardo Dente · Buenos Aires</span>
     <span><a href="privacidad-consumo.html" data-t="foot.privacy">Privacidad de Mi Consumo</a></span>
   </footer>
 </div>
@@ -117,7 +116,7 @@
 <script src="apps.js"></script>
 <script>
 'use strict';
-const CONTACT = 'contacto@tydra.com.ar';
+const CONTACT = 'contacto@cauce34.com.ar';
 document.getElementById('year').textContent = new Date().getFullYear();
 const mail = document.getElementById('mail'); mail.textContent = CONTACT; mail.href = 'mailto:' + CONTACT;
 
@@ -159,7 +158,7 @@ document.getElementById('q').addEventListener('input', renderGrid);
 window.onLang = () => { renderFilters(); renderGrid(); };
 renderFilters(); renderGrid(); // inicio
 
-// Formulario: se envía por Web3Forms (la clave es pública: solo sirve para mandarle mensajes a Tydra)
+// Formulario: se envía por Web3Forms (la clave es pública: solo sirve para mandarle mensajes a cauce34)
 const W3F_KEY = '6af45c9f-8573-48d4-bfd3-e7f381585208';
 document.getElementById('form').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -171,7 +170,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
     const r = await fetch('https://api.web3forms.com/submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
-        access_key: W3F_KEY, subject: t('form.subject') + ' — ' + f.nombre.value, from_name: 'Sitio Tydra',
+        access_key: W3F_KEY, subject: t('form.subject') + ' — ' + f.nombre.value, from_name: 'Sitio cauce34',
         name: f.nombre.value, email: f.correo.value, replyto: f.correo.value, idea: f.idea.value, idioma: document.documentElement.lang,
       }),
     });

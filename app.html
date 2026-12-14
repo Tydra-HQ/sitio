@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tydra · App</title>
+<title>cauce34 · App</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,15 +13,14 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="logo" href="./" aria-label="Tydra, inicio">
-      <span class="logo-mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFB547" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M12 6v14"/><circle cx="18" cy="17" r="2.5" stroke="#4FD1A5"/></svg></span>
-      <span class="logo-word">tydra</span>
+    <a class="logo" href="./" aria-label="cauce34, inicio">
+      <img class="logo-img" src="img/cauce34-logo.svg" alt="cauce34" width="160" height="34">
     </a>
     <nav class="nav" aria-label="Principal"><a href="./#apps" data-t="nav.back">← Todas las apps</a></nav>
   </header>
   <main id="main"></main>
 </div>
-<div class="wrap"><footer class="foot"><span>© 2026 Tydra · Leonardo Dente · Buenos Aires</span><a href="./#contacto" data-t="foot.contact">Contacto</a></footer></div>
+<div class="wrap"><footer class="foot"><span>© 2026 cauce34 · Leonardo Dente · Buenos Aires</span><a href="./#contacto" data-t="foot.contact">Contacto</a></footer></div>
 <script src="i18n.js"></script>
 <script src="apps.js"></script>
 <script>
@@ -33,7 +32,7 @@ function render() {
 if (!a) {
   main.innerHTML = `<div class="empty" style="margin:40px 0 80px">${t('app.notfound')} <a href="./#apps">${t('app.seeall')}</a></div>`;
 } else {
-  document.title = a.name + ' · Tydra';
+  document.title = a.name + ' · cauce34';
   const st = STATUS[a.status];
   const btn = (l) => l.href
     ? `<a class="btn btn-${l.kind}" href="${l.href}">${esc(L(l.label))}</a>`

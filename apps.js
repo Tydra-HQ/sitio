@@ -1,4 +1,4 @@
-/* Tydra — lista de apps del portfolio.
+/* cauce34 — lista de apps del portfolio.
    Para sumar una app nueva: agregá un bloque a APPS (y sus capturas en img/). El sitio arma solo
    la tarjeta, el filtro por categoría y su página propia (app.html?id=...). */
 'use strict';
