@@ -7,20 +7,24 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
+<header class="top">
+  <div class="wrap bar">
     <a class="logo" href="./" aria-label="cauce34, inicio">
       <img class="logo-img" src="img/cauce34-logo.svg" alt="cauce34" width="160" height="34">
     </a>
-    <nav class="nav" aria-label="Principal"><a href="./#apps" data-t="nav.back">← Todas las apps</a></nav>
-  </header>
+    <nav class="nav nav-inline" aria-label="Principal"><a class="pill" href="./#contacto" data-t="nav.contact">Contacto</a></nav>
+    <div class="nav-tools"></div>
+  </div>
+</header>
+<div class="wrap page">
+  <a class="back" href="./#productos" data-t="nav.back">← Todos los productos</a>
   <main id="main"></main>
 </div>
-<div class="wrap"><footer class="foot"><span>© 2026 cauce34 · Leonardo Dente · Buenos Aires</span><a href="./#contacto" data-t="foot.contact">Contacto</a></footer></div>
+<footer class="foot"><div class="wrap foot-simple"><span>© 2026 cauce34 · Buenos Aires</span><a href="./#contacto" data-t="foot.contact">Contacto</a></div></footer>
 <script src="i18n.js"></script>
 <script src="apps.js"></script>
 <script>
@@ -30,7 +34,7 @@ const a = APPS.find((x) => x.id === id);
 const main = document.getElementById('main');
 function render() {
 if (!a) {
-  main.innerHTML = `<div class="empty" style="margin:40px 0 80px">${t('app.notfound')} <a href="./#apps">${t('app.seeall')}</a></div>`;
+  main.innerHTML = `<div class="empty" style="margin:40px 0 80px">${t('app.notfound')} <a href="./#productos">${t('app.seeall')}</a></div>`;
 } else {
   document.title = a.name + ' · cauce34';
   const st = STATUS[a.status];
@@ -42,23 +46,23 @@ if (!a) {
       <div>
         <div class="app-id">
           <span class="app-icon" style="background:${a.color}">${iconSvg(a.icon, 40, a.color === '#15202B' ? '#FFB547' : '#fff')}</span>
-          <div><small>${esc(L(CATEGORIES[a.category]))} · ${L(st.label)}</small><h1>${esc(a.name)}</h1></div>
+          <div><small>${esc(L(KINDS[a.kind]))} · <span class="status ${st.cls}">${esc(L(st.label))}</span></small><h1>${esc(a.name)}</h1></div>
         </div>
         <p class="app-intro">${esc(L(a.intro))}</p>
         <div class="btns">${a.links.map(btn).join('')}</div>
-        <div class="chips">${a.chips.map((c) => `<span>${esc(L(c))}</span>`).join('')}</div>
+        <div class="chips app-chips">${(a.platforms || []).concat(a.chips).map((c) => `<span>${esc(L(c))}</span>`).join('')}${a.openSource ? `<span>${t('prod.oss')}</span>` : ''}</div>
       </div>
       ${a.shots.length ? `<div class="phones">${a.shots.slice(0, 3).map((s) => `<div class="phone"><img src="${s.src}" alt="${esc(L(s.alt))}" loading="lazy"></div>`).join('')}</div>`
-        : `<div class="mosaic" style="transform:none;grid-template-columns:1fr;max-width:300px;margin:0 auto"><span style="background:${a.color}">${iconSvg(a.icon, 120, a.color === '#15202B' ? '#FFB547' : '#fff')}</span></div>`}
+        : `<div class="big-icon" style="background:${a.color}">${iconSvg(a.icon, 110, a.color === '#15202B' ? '#FFB547' : '#fff')}</div>`}
     </section>
     <section style="padding:24px 0 56px">
-      <h2 style="font-size:40px;font-weight:800;margin-bottom:24px">${t('app.what')}</h2>
+      <h2 style="font-size:30px;margin-bottom:20px">${t('app.what')}</h2>
       <div class="feat">${a.features.map(([x, d]) => `<div><h3>${esc(L(x))}</h3><p>${esc(L(d))}</p></div>`).join('')}</div>
     </section>
     <section style="padding:0 0 72px">
       <div class="dark">
-        <div><span style="color:#FFB547">${t('app.how')}</span><p>${esc(L(a.how))}</p></div>
-        <div><span style="color:#4FD1A5">${t('app.privacy')}</span><p>${esc(L(a.privacy))}${a.privacyPage ? ` <a href="${a.privacyPage}">${t('app.policy')}</a>` : ''}</p></div>
+        <div><span style="color:#F3B86A">${t('app.how')}</span><p>${esc(L(a.how))}</p></div>
+        <div><span style="color:#9FD3E0">${t('app.privacy')}</span><p>${esc(L(a.privacy))}${a.privacyPage ? ` <a href="${a.privacyPage}">${t('app.policy')}</a>` : ''}</p></div>
       </div>
     </section>`;
 }

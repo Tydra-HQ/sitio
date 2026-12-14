@@ -3,114 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>cauce34 · Apps simples para problemas de verdad</title>
-<meta name="description" content="cauce34 hace apps chicas, útiles y bien terminadas, para el teléfono y la web. Hechas en Buenos Aires.">
-<meta property="og:title" content="cauce34 · Apps simples para problemas de verdad">
-<meta property="og:description" content="Apps chicas, útiles y bien terminadas, para el teléfono y la web.">
-<meta property="og:image" content="img/consumo-inicio.png">
+<title>cauce34 · Digital products &amp; solutions</title>
+<meta name="description" content="cauce34 desarrolla productos digitales y soluciones tecnológicas que transforman necesidades concretas en herramientas útiles, funcionales y fáciles de utilizar. Buenos Aires.">
+<meta name="theme-color" content="#003D40">
+<link rel="canonical" href="https://cauce34.com.ar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="cauce34">
+<meta property="og:title" content="cauce34 · Tecnología para resolver problemas reales">
+<meta property="og:description" content="Productos digitales y soluciones tecnológicas para necesidades concretas.">
+<meta property="og:url" content="https://cauce34.com.ar/">
+<meta property="og:image" content="https://cauce34.com.ar/img/og-cauce34.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#apps" data-t="skip">Saltar a las apps</a>
-<div class="wrap">
-  <header class="top">
-    <a class="logo" href="./" aria-label="cauce34, inicio">
+<a class="skip" href="#main" data-t="skip">Saltar al contenido</a>
+
+<header class="top" id="top">
+  <div class="wrap bar">
+    <a class="logo" href="#inicio" aria-label="cauce34, inicio">
       <img class="logo-img" src="img/cauce34-logo.svg" alt="cauce34" width="160" height="34">
     </a>
-    <nav class="nav" aria-label="Principal">
-      <a href="#apps" data-t="nav.apps">Apps</a>
-      <a href="#como" data-t="nav.how">Cómo trabajo</a>
-      <a href="#sobre" data-t="nav.about">Sobre mí</a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio" data-t="nav.home">Inicio</a>
+      <a href="#productos" data-t="nav.products">Productos</a>
+      <a href="#soluciones" data-t="nav.solutions">Soluciones</a>
+      <a href="#sobre" data-t="nav.about">Sobre cauce34</a>
       <a class="pill" href="#contacto" data-t="nav.contact">Contacto</a>
     </nav>
-  </header>
+    <div class="nav-tools">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span class="skip" data-t="nav.menu">Menú</span>
+      </button>
+    </div>
+  </div>
+</header>
 
-  <section class="hero">
+<main id="main">
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
     <div>
-      <span class="badge" data-t="hero.badge">Apps web y Android · desde Buenos Aires</span>
-      <h1><span data-t="hero.t1">Apps simples para problemas </span><span class="hl" data-t="hero.hl">de verdad</span>.</h1>
-      <p class="lead" data-t="hero.lead">Apps chicas, útiles y bien terminadas, para el teléfono y la web. De la idea a la tienda, hechas en Buenos Aires.</p>
+      <h1 data-t="hero.title">Tecnología para resolver problemas reales.</h1>
+      <p class="lead" data-t="hero.lead">Desarrollamos productos digitales y soluciones tecnológicas que transforman necesidades concretas en herramientas útiles, funcionales y fáciles de utilizar.</p>
       <div class="btns">
-        <a class="btn btn-primary" href="#apps" data-t="hero.see">Ver las apps</a>
-        <a class="btn btn-light" href="#contacto" data-t="hero.idea">Tengo una idea</a>
+        <a class="btn btn-primary" href="#productos" data-t="hero.explore">Explorar proyectos</a>
+        <a class="btn btn-light" href="#contacto" data-t="hero.contact">Contacto</a>
       </div>
     </div>
-    <div class="mosaic" id="mosaic" aria-hidden="true"></div>
-  </section>
-</div>
-
-<section class="band" aria-label="Qué garantizan las apps" data-t-aria="band.aria">
-  <div class="wrap">
-    <div><b style="color:#FFB547" data-t="band.1t">Funcionan de verdad</b><span data-t="band.1d">Todas las apps de acá están publicadas o en prueba con usuarios reales.</span></div>
-    <div><b style="color:#4FD1A5" data-t="band.2t">Web y Android</b><span data-t="band.2d">Se instalan desde el navegador o desde Google Play.</span></div>
-    <div><b style="color:#C4A5F5" data-t="band.3t">Código abierto</b><span data-t="band.3d">El código está en GitHub, a la vista de cualquiera.</span></div>
-    <div><b data-t="band.4t">En varios idiomas</b><span data-t="band.4d">Hasta seis idiomas, según dónde se use la app.</span></div>
+    <svg class="hero-art" aria-hidden="true" viewBox="0 0 520 360" fill="none" stroke-linecap="round">
+      <path d="M20 120 C140 40 260 40 360 110 S 480 170 510 120" stroke="#003D40" stroke-width="22" opacity=".85"/>
+      <path d="M20 180 C150 110 270 120 360 175 S 470 230 510 190" stroke="#4594A8" stroke-width="18" opacity=".7"/>
+      <path d="M20 240 C160 190 280 200 360 240 S 470 290 510 255" stroke="#E98A20" stroke-width="14" opacity=".75"/>
+      <path d="M20 300 C170 270 290 280 380 305" stroke="#4594A8" stroke-width="3" opacity=".35"/>
+      <path d="M60 60 C200 10 330 20 470 70" stroke="#003D40" stroke-width="3" opacity=".18"/>
+    </svg>
   </div>
 </section>
 
-<div class="wrap">
-  <section class="section" id="apps">
+<section class="section" id="areas">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow" data-t="areas.eyebrow">Qué hacemos</span><h2 data-t="areas.title">Áreas de trabajo</h2></div>
+    <div class="areas">
+      <article class="area">
+        <span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+        <h3 data-t="areas.1t">Productos digitales</h3>
+        <p data-t="areas.1d">Aplicaciones web y móviles diseñadas para resolver necesidades concretas de personas y organizaciones.</p>
+      </article>
+      <article class="area">
+        <span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span>
+        <h3 data-t="areas.2t">Soluciones empresariales</h3>
+        <p data-t="areas.2d">Herramientas tecnológicas adaptadas a procesos de negocio, gestión e integración de información.</p>
+      </article>
+      <article class="area">
+        <span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/></svg></span>
+        <h3 data-t="areas.3t">Datos y análisis</h3>
+        <p data-t="areas.3d">Transformación de datos en información útil mediante herramientas de análisis, visualización e integración.</p>
+      </article>
+      <article class="area">
+        <span class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span>
+        <h3 data-t="areas.4t">Laboratorio</h3>
+        <p data-t="areas.4d">Exploración de nuevas tecnologías, desarrollo de prototipos y experimentación con nuevos productos digitales.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="productos">
+  <div class="wrap">
     <div class="head">
-      <div><span class="eyebrow" data-t="apps.eyebrow">Portfolio</span><h2 data-t="apps.title">Las apps</h2></div>
-      <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7680" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <span class="skip" data-t="apps.search">Buscar una app</span><input id="q" type="search" placeholder="Buscar una app" data-t-ph="apps.search" autocomplete="off"></label>
+      <span class="eyebrow" data-t="prod.eyebrow">Productos y proyectos</span>
+      <h2 data-t="prod.title">Lo que construimos</h2>
+      <p class="sub" data-t="prod.lead">Productos propios y desarrollos a medida, con su plataforma y su estado actual.</p>
     </div>
-    <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría" data-t-aria="apps.filter"></div>
-    <div class="grid" id="grid" aria-live="polite"></div>
-  </section>
+    <div id="products"></div>
+  </div>
+</section>
 
-  <section class="section" id="como">
-    <span class="eyebrow" data-t="how.eyebrow">Proceso</span><h2 style="margin-bottom:28px" data-t="how.title">Cómo trabajo</h2>
+<section class="section" id="soluciones">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" data-t="sol.eyebrow">Soluciones</span>
+      <h2 data-t="sol.title">Soluciones empresariales</h2>
+      <p class="sub" data-t="sol.lead">Herramientas pensadas para el funcionamiento real de una organización: su gestión, su información y sus procesos.</p>
+    </div>
+    <ul class="sols">
+      <li><h3 data-t="sol.1t">Herramientas a medida</h3><p data-t="sol.1d">Aplicaciones diseñadas para una necesidad específica, cuando una solución estándar no alcanza.</p></li>
+      <li><h3 data-t="sol.2t">Aplicaciones de gestión</h3><p data-t="sol.2d">Registro, seguimiento y control de la información del día a día.</p></li>
+      <li><h3 data-t="sol.3t">Integración de sistemas e información</h3><p data-t="sol.3d">Conectar sistemas y fuentes de datos para que la información circule sin cargas manuales repetidas.</p></li>
+      <li><h3 data-t="sol.4t">Business Intelligence</h3><p data-t="sol.4d">Tableros e informes para seguir indicadores y tomar decisiones con datos.</p></li>
+      <li><h3 data-t="sol.5t">Optimización de procesos</h3><p data-t="sol.5d">Revisar cómo se trabaja hoy y simplificar o automatizar los pasos que lo justifican.</p></li>
+      <li><h3 data-t="sol.6t">Inteligencia artificial, cuando suma</h3><p data-t="sol.6d">Incorporarla como herramienta donde aporta valor concreto, no como fin en sí mismo.</p></li>
+    </ul>
+    <p class="sol-cta"><a class="btn btn-light" href="#contacto" data-t="sol.cta">Contanos tu caso</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="metodo">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow" data-t="how.eyebrow">Método</span><h2 data-t="how.title">Cómo trabajamos</h2></div>
     <ol class="steps">
-      <li><span class="n" style="color:#E8A33D">01</span><h3 data-t="how.1t">Entender el problema</h3><p data-t="how.1d">Antes de programar, escucho a quien lo va a usar y dibujo las pantallas. Se aprueba el diseño y recién ahí se construye.</p></li>
-      <li><span class="n" style="color:#2FA37C">02</span><h3 data-t="how.2t">Probar rápido y con gente real</h3><p data-t="how.2d">Versiones chicas, publicadas temprano, que se prueban en el teléfono y se ajustan con lo que pasa en la calle.</p></li>
-      <li><span class="n" style="color:#8E5BD6">03</span><h3 data-t="how.3t">Terminar bien</h3><p data-t="how.3d">Datos ordenados, actualizaciones automáticas, idiomas y una política de privacidad clara. Lo aburrido también se hace.</p></li>
+      <li><span class="n">01</span><h3 data-t="how.1t">Entender</h3><p data-t="how.1d">Comprender la necesidad y el contexto en el que debe funcionar la solución.</p></li>
+      <li><span class="n">02</span><h3 data-t="how.2t">Diseñar</h3><p data-t="how.2d">Identificar una solución funcional, simple y adecuada al problema.</p></li>
+      <li><span class="n">03</span><h3 data-t="how.3t">Construir</h3><p data-t="how.3d">Desarrollar y validar la solución mediante un proceso iterativo.</p></li>
+      <li><span class="n">04</span><h3 data-t="how.4t">Evolucionar</h3><p data-t="how.4d">Mejorar el producto a partir de su utilización y de las necesidades que surjan.</p></li>
     </ol>
-  </section>
+  </div>
+</section>
 
-  <section class="section" id="sobre">
-    <div class="about">
-      <img src="img/leonardo.jpg" alt="Leonardo Dente" width="640" height="800" loading="lazy">
-      <div>
-        <span class="eyebrow" data-t="about.eyebrow">Sobre mí · Leonardo Dente</span>
-        <h2 data-t="about.title">De diseñar procesos para empresas a diseñar apps.</h2>
-        <p data-t="about.p1">Trabajé 35 años en sistemas y llegué a puestos de gerencia: SAP, reportes en Power BI y automatización de procesos. Lo que mejor sé hacer es entender qué necesita la gente y traducirlo a algo que funcione.</p>
-        <p data-t="about.p2">Hoy uso eso para hacer apps: algunas para mí, otras para conocidos que tienen un negocio o un oficio. Programo con herramientas de inteligencia artificial y reviso cada detalle.</p>
-        <div class="skills"><span data-t="about.s1">Apps web (PWA)</span><span>Android</span><span>Power BI</span><span data-t="about.s4">Automatización</span><span>SAP</span></div>
-      </div>
+<section class="section" id="sobre">
+  <div class="wrap about">
+    <div>
+      <span class="eyebrow" data-t="about.eyebrow">Sobre cauce34</span>
+      <h2 data-t="about.title">Un estudio tecnológico.</h2>
+      <p data-t="about.p1">Cauce34 es un estudio tecnológico dedicado al desarrollo de productos digitales y soluciones empresariales.</p>
+      <p data-t="about.p2">Combina experiencia en gestión empresarial y tecnología con herramientas de desarrollo, análisis de datos e inteligencia artificial para transformar necesidades concretas en soluciones funcionales.</p>
+      <p data-t="about.p3">Su enfoque parte de comprender los problemas, identificar oportunidades de mejora y construir herramientas que aporten valor a quienes las utilizan.</p>
     </div>
-  </section>
-</div>
+    <aside class="name-card">
+      <img src="favicon.svg" alt="" width="72" height="72">
+      <h3 data-t="about.name">El nombre</h3>
+      <p data-t="about.namep">Un cauce es el camino por donde fluye el agua. El 34 es el paralelo sur sobre el que está Buenos Aires, donde nace el estudio.</p>
+      <span class="coord">34° S · Buenos Aires</span>
+    </aside>
+  </div>
+</section>
+</main>
 
 <section class="contact" id="contacto">
-  <div class="wrap">
+  <div class="wrap contact-grid">
     <div>
-      <h2 data-t="contact.title">¿Tenés una idea para una app?</h2>
-      <p data-t="contact.lead">Contame qué problema querés resolver. Respondo en uno o dos días.</p>
-      <p><a id="mail" href="#"></a></p>
-      <p><a class="gh" href="https://github.com/Tydra-HQ">github.com/Tydra-HQ</a></p>
+      <h2 data-t="contact.title">Hablemos de tu proyecto.</h2>
+      <p data-t="contact.lead">Si tenés una necesidad concreta, una idea para desarrollar o un proceso que podría funcionar mejor, podemos explorar posibles soluciones.</p>
+      <p class="mail"><a id="mail" href="#"></a></p>
     </div>
     <form class="form" id="form">
       <div><label for="c-n" data-t="form.name">Nombre</label><input id="c-n" name="nombre" required autocomplete="name"></div>
       <div><label for="c-e" data-t="form.email">Correo</label><input id="c-e" name="correo" type="email" required autocomplete="email"></div>
-      <div><label for="c-m" data-t="form.idea">Tu idea</label><textarea id="c-m" name="idea" rows="4" required></textarea></div>
+      <div><label for="c-m" data-t="form.idea">Contanos qué necesitás</label><textarea id="c-m" name="idea" rows="4" required></textarea></div>
       <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" id="c-send" data-t="form.send">Enviar</button>
-      <small id="c-msg" role="status" aria-live="polite" data-t="form.note">Te respondo por correo en uno o dos días.</small>
+      <small id="c-msg" role="status" aria-live="polite" data-t="form.note">Te respondemos por correo.</small>
     </form>
   </div>
 </section>
 
-<div class="wrap">
-  <footer class="foot">
-    <span>© <span id="year">2026</span> cauce34 · Leonardo Dente · Buenos Aires</span>
-    <span><a href="privacidad-consumo.html" data-t="foot.privacy">Privacidad de Mi Consumo</a></span>
-  </footer>
-</div>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="img/cauce34-logo.svg" alt="cauce34" width="140" height="30">
+      <span data-t="foot.tag">Digital products &amp; solutions</span>
+    </div>
+    <nav aria-label="Pie de página">
+      <h4 data-t="foot.nav">Navegación</h4>
+      <a href="#productos" data-t="nav.products">Productos</a>
+      <a href="#soluciones" data-t="nav.solutions">Soluciones</a>
+      <a href="#sobre" data-t="nav.about">Sobre cauce34</a>
+      <a href="#contacto" data-t="nav.contact">Contacto</a>
+    </nav>
+    <div>
+      <h4 data-t="foot.contact">Contacto</h4>
+      <a id="mail2" href="#"></a>
+      <a href="https://github.com/Tydra-HQ">GitHub</a>
+    </div>
+    <div>
+      <h4 data-t="foot.legal">Legal</h4>
+      <a href="privacidad-consumo.html" data-t="foot.privacy">Privacidad de Mi Consumo</a>
+    </div>
+  </div>
+  <div class="wrap copy">© <span id="year">2026</span> cauce34 · Buenos Aires</div>
+</footer>
 
 <script src="i18n.js"></script>
 <script src="apps.js"></script>
@@ -118,45 +208,37 @@
 'use strict';
 const CONTACT = 'contacto@cauce34.com.ar';
 document.getElementById('year').textContent = new Date().getFullYear();
-const mail = document.getElementById('mail'); mail.textContent = CONTACT; mail.href = 'mailto:' + CONTACT;
+['mail', 'mail2'].forEach((id) => { const m = document.getElementById(id); m.textContent = CONTACT; m.href = 'mailto:' + CONTACT; });
 
-// Mosaico de la portada: el ícono de cada app (hasta 5) y un "+" (vienen más)
-const mo = document.getElementById('mosaic');
-const tiles = APPS.slice(0, 5).map((a) => `<span style="background:${a.color}">${iconSvg(a.icon, 64, a.color === '#15202B' ? '#FFB547' : '#fff')}</span>`);
-tiles.splice(1, 0, '<span style="background:#FFB547"></span>');
-tiles.splice(3, 0, '<span class="tile-plus">+</span>');
-mo.innerHTML = tiles.slice(0, 6).join('');
+// Menú en el teléfono
+const menuBtn = document.getElementById('menu-btn'), nav = document.getElementById('nav');
+menuBtn.onclick = () => { const open = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(open)); };
+nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
 
-// Portfolio con filtros y búsqueda
-let cat = 'todas';
-const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-function renderFilters() {
-  const counts = {}; APPS.forEach((a) => { counts[a.category] = (counts[a.category] || 0) + 1; });
-  const opts = [['todas', t('apps.all') + ' · ' + APPS.length]].concat(Object.keys(CATEGORIES).filter((k) => counts[k]).map((k) => [k, L(CATEGORIES[k])]));
-  document.getElementById('filters').innerHTML = opts.map(([k, l]) => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${esc(l)}</button>`).join('');
-  document.querySelectorAll('#filters button').forEach((b) => b.onclick = () => { cat = b.dataset.c; renderFilters(); renderGrid(); });
-}
-function cardArt(a) {
+// Productos y proyectos, agrupados por naturaleza (productos propios / a medida)
+function card(a) {
   const st = STATUS[a.status];
-  const shot = a.shots && a.shots[0] ? `<img src="${a.shots[0].src}" alt="" loading="lazy">` : iconSvg(a.icon, 72, a.color === '#15202B' ? '#FFB547' : '#fff');
-  return `<div class="card-art" style="background:${a.color}">${shot}<span class="status ${st.cls}">${L(st.label)}</span></div>`;
-}
-function renderGrid() {
-  const q = norm(document.getElementById('q').value.trim());
-  const list = APPS.filter((a) => (cat === 'todas' || a.category === cat) && (!q || norm(a.name + ' ' + L(a.summary) + ' ' + L(CATEGORIES[a.category])).includes(q)));
-  document.getElementById('grid').innerHTML = list.length ? list.map((a) => `
-    <a class="card" href="app.html?id=${a.id}">
-      ${cardArt(a)}
-      <div class="card-body">
-        <div class="card-title"><h3>${esc(a.name)}</h3><span>${esc(L(CATEGORIES[a.category]))}</span></div>
-        <p>${esc(L(a.summary))}</p>
-        <div class="tags">${a.tags.map((x) => `<span>${esc(L(x))}</span>`).join('')}</div>
+  const fg = a.color === '#15202B' ? '#FFB547' : '#fff';
+  const chips = (a.platforms || []).map((p) => `<span>${esc(L(p))}</span>`).join('') + (a.openSource ? `<span class="oss">${t('prod.oss')}</span>` : '');
+  return `<a class="pcard" href="app.html?id=${a.id}">
+      <div class="pcard-top">
+        <span class="picon" style="background:${a.color}">${iconSvg(a.icon, 28, fg)}</span>
+        <span class="status ${st.cls}">${esc(L(st.label))}</span>
       </div>
-    </a>`).join('') : `<div class="empty">${t('apps.none')}</div>`;
+      <h3>${esc(a.name)}</h3>
+      <p>${esc(L(a.summary))}</p>
+      <div class="chips">${chips}</div>
+      <span class="more">${t('prod.more')} →</span>
+    </a>`;
 }
-document.getElementById('q').addEventListener('input', renderGrid);
-window.onLang = () => { renderFilters(); renderGrid(); };
-renderFilters(); renderGrid(); // inicio
+function renderProducts() {
+  document.getElementById('products').innerHTML = Object.keys(KINDS).map((k) => {
+    const list = APPS.filter((a) => a.kind === k);
+    return list.length ? `<div class="pgroup"><h3 class="pgroup-title">${esc(L(KINDS[k]))}</h3><div class="pgrid">${list.map(card).join('')}</div></div>` : '';
+  }).join('');
+}
+window.onLang = renderProducts;
+renderProducts();
 
 // Formulario: se envía por Web3Forms (la clave es pública: solo sirve para mandarle mensajes a cauce34)
 const W3F_KEY = '6af45c9f-8573-48d4-bfd3-e7f381585208';
@@ -171,7 +253,7 @@ document.getElementById('form').addEventListener('submit', async (e) => {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         access_key: W3F_KEY, subject: t('form.subject') + ' — ' + f.nombre.value, from_name: 'Sitio cauce34',
-        name: f.nombre.value, email: f.correo.value, replyto: f.correo.value, idea: f.idea.value, idioma: document.documentElement.lang,
+        name: f.nombre.value, email: f.correo.value, replyto: f.correo.value, mensaje: f.idea.value, idioma: document.documentElement.lang,
       }),
     });
     const j = await r.json().catch(() => ({}));

@@ -1,4 +1,4 @@
-/* cauce34 — lista de apps del portfolio.
+/* cauce34 — productos y proyectos.
    Para sumar una app nueva: agregá un bloque a APPS (y sus capturas en img/). El sitio arma solo
    la tarjeta, el filtro por categoría y su página propia (app.html?id=...). */
 'use strict';
@@ -10,10 +10,18 @@ const CATEGORIES = {
   finanzas: { es: 'Finanzas y datos', en: 'Finance & data', pt: 'Finanças e dados' }
 };
 
+// Estado de cada producto (se muestra en la tarjeta y en su página)
 const STATUS = {
-  publicada: { label: { es: 'Publicada', en: 'Live', pt: 'Publicada' }, cls: 'st-ok' },
-  prueba: { label: { es: 'En prueba', en: 'In testing', pt: 'Em teste' }, cls: 'st-test' },
-  desarrollo: { label: { es: 'En desarrollo', en: 'In development', pt: 'Em desenvolvimento' }, cls: 'st-dev' }
+  disponible: { label: { es: 'Disponible', en: 'Available', pt: 'Disponível' }, cls: 'st-ok' },
+  beta: { label: { es: 'Beta', en: 'Beta', pt: 'Beta' }, cls: 'st-beta' },
+  desarrollo: { label: { es: 'En desarrollo', en: 'In development', pt: 'Em desenvolvimento' }, cls: 'st-dev' },
+  experimental: { label: { es: 'Experimental', en: 'Experimental', pt: 'Experimental' }, cls: 'st-exp' }
+};
+
+// Naturaleza: producto propio o desarrollo a medida para un cliente
+const KINDS = {
+  producto: { es: 'Productos', en: 'Products', pt: 'Produtos' },
+  medida: { es: 'Desarrollos a medida', en: 'Custom builds', pt: 'Desenvolvimentos sob medida' }
 };
 
 const APPS = [
@@ -21,7 +29,10 @@ const APPS = [
     id: 'consumo',
     name: 'Mi Consumo',
     category: 'movilidad',
-    status: 'publicada',
+    status: 'disponible',
+    kind: 'producto',
+    openSource: true,
+    platforms: ['Web', { es: 'Android (beta)', en: 'Android (beta)', pt: 'Android (beta)' }],
     color: '#0B6E5A',
     icon: 'fuel',
     tagline: { es: 'Cuánto rinde tu auto, carga a carga.', en: 'How far your car goes, refuel by refuel.', pt: 'Quanto seu carro rende, abastecimento a abastecimento.' },
@@ -53,7 +64,10 @@ const APPS = [
     id: 'caballete',
     name: 'Caballete',
     category: 'arte',
-    status: 'prueba',
+    status: 'beta',
+    kind: 'producto',
+    openSource: true,
+    platforms: ['Web'],
     color: '#8E5BD6',
     icon: 'easel',
     tagline: { es: 'Galería online para pintores.', en: 'Online gallery for painters.', pt: 'Galeria online para pintores.' },
@@ -78,7 +92,10 @@ const APPS = [
     id: 'amr-paisajismo',
     name: 'AMR Paisajismo',
     category: 'negocios',
-    status: 'publicada',
+    status: 'disponible',
+    kind: 'medida',
+    openSource: true,
+    platforms: [{ es: 'Sitio web', en: 'Website', pt: 'Site' }],
     color: '#3E8E4B',
     icon: 'leaf',
     tagline: { es: 'Sitio para un paisajista en Brasil.', en: 'Website for a landscaper in Brazil.', pt: 'Site para um paisagista no Brasil.' },
@@ -104,6 +121,9 @@ const APPS = [
     name: 'Balances',
     category: 'finanzas',
     status: 'desarrollo',
+    kind: 'producto',
+    openSource: true,
+    platforms: ['Web'],
     color: '#15202B',
     icon: 'chart',
     tagline: { es: 'Reportes de empresas que cotizan.', en: 'Reports on listed companies.', pt: 'Relatórios de empresas listadas em bolsa.' },
